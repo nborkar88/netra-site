@@ -57,7 +57,7 @@
       <h1 class="hero-title" style="margin-top: 0.75rem; font-size: 2.75rem;">Privacy Policy</h1>
       <div class="legal-meta">
         <span><strong>Effective Date:</strong> September 5, 2026</span>
-        <span><strong>Last Updated:</strong> November 19, 2026 (app 1.0.6)</span>
+        <span><strong>Last Updated:</strong> December 16, 2026 (app 1.0.8)</span>
         <span><strong>Publisher:</strong> Navarambha Labs</span>
         <span><strong>Product:</strong> Netra for Android</span>
       </div>
@@ -113,7 +113,7 @@
           <h3>Why VpnService is Required:</h3>
           <ol>
             <li><strong>Local Traffic Capture & Routing:</strong> <code>VpnService</code> allows Netra to intercept outbound Layer-3 IP packets directly on your device and route them through user-configured proxy servers (SOCKS5, HTTP CONNECT, or Shadowsocks).</li>
-            <li><strong>On-Device Threat & Tracker Filtering:</strong> The local tunnel intercepts UDP port 53 DNS queries to evaluate requested domains against locally stored threat definitions. Matching tracker or advertising domains are blackholed locally to <code>0.0.0.0</code> before unwanted connections can leave your device.</li>
+            <li><strong>On-Device Tracker Blocking (Pro, optional):</strong> When you turn it on, the local tunnel checks UDP port 53 DNS queries against a tracker list stored on your device. Matching tracker domains are resolved locally to <code>0.0.0.0</code>, so the connection is never made. Netra does not block ads in other apps.</li>
           </ol>
 
           <h3>Key Architectural Disclosures:</h3>
@@ -207,7 +207,7 @@
             <li><strong>DNS-over-HTTPS:</strong> DNS for direct traffic goes to Cloudflare by default (Google or Quad9 if you choose them), with your network's DNS as fallback (also used for names DoH can't resolve and for your proxy server's own hostname). Those providers' privacy policies apply.</li>
             <li><strong>Update Check:</strong> On launch and when the app returns to the foreground, Netra downloads a small version file from our website (<code>https://nborkar88.github.io/netra-site/app-version.json</code>, hosted on GitHub Pages) to learn whether this version is still supported. No identifiers are sent; GitHub may log the request under its privacy statement.</li>
             <li><strong>Google Play Services:</strong> Google Play In-App Updates (to offer updates), Google Play In-App Review (to let you rate Netra without leaving the app; your rating goes to Google Play, not to us) and Google Play Billing (prices, purchase, verification and restore of Netra Pro). These libraries are provided by Google and may collect information about your device, including device or other identifiers, and send it to Google to provide these services. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> applies to that data. We only receive the subscription status Google Play reports.</li>
-            <li><strong>Blocklist Updates (Pro):</strong> When you tap "Update Threat Definitions Now", Netra downloads plain-text rule files from public repositories on GitHub (such as StevenBlack unified hosts). No user data is sent.</li>
+            <li><strong>Tracker List Updates (Pro):</strong> When you tap "Update Tracker List", Netra downloads a plain-text file from a public repository on GitHub (FadeMind hosts.extras). No user data is sent.</li>
           </ol>
 
           <h2 id="regulations">7. Global Privacy Regulations Compliance</h2>
@@ -243,7 +243,7 @@
             <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
             <span>Netra</span>
           </div>
-          <p>Bring-your-own-server proxy client for Android with on-device ad blocking. No browsing logs.</p>
+          <p>Bring-your-own-server proxy client for Android. No browsing logs.</p>
         </div>
 
         <div class="footer-col">

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Netra — On-Device Privacy Tunnel & Network Proxy Utility for Android</title>
-  <meta name="description" content="Netra is an advanced, privacy-first Android network utility featuring on-device threat & tracker protection, multi-protocol proxy tunneling (SOCKS5, HTTP, Shadowsocks), and hardware-backed credential encryption. 100% Zero-Logs.">
-  <meta name="keywords" content="Android proxy, SOCKS5 client, Shadowsocks Android, HTTP proxy client, privacy tunnel, on-device ad blocker, tracker protection, VpnService Android, network flow inspector, Netra">
+  <meta name="description" content="Netra is an Android client for your own SOCKS5, HTTP or Shadowsocks server, with DNS-over-HTTPS and optional tracker blocking. You bring the server. No browsing logs.">
+  <meta name="keywords" content="Android proxy, SOCKS5 client, Shadowsocks Android, HTTP proxy client, privacy tunnel, bring your own server, tracker blocking, VpnService Android, network flow inspector, Netra">
   <meta name="author" content="Navarambha Labs">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://nborkar88.github.io/netra-site/">
@@ -18,14 +18,14 @@
   <meta property="og:site_name" content="Netra Network Proxy">
   <meta property="og:url" content="https://nborkar88.github.io/netra-site/">
   <meta property="og:title" content="Netra — On-Device Privacy Tunnel & Network Proxy Utility for Android">
-  <meta property="og:description" content="Shield your mobile network against trackers and adware while routing traffic seamlessly through SOCKS5, HTTP, and Shadowsocks proxies. 100% Zero-Logs.">
+  <meta property="og:description" content="Route your Android phone through your own SOCKS5, HTTP or Shadowsocks server. You bring the server. No browsing logs.">
   <meta property="og:image" content="https://nborkar88.github.io/netra-site/assets/icon_512.png">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nborkar88.github.io/netra-site/">
   <meta name="twitter:title" content="Netra — Privacy Tunnel & Network Proxy for Android">
-  <meta name="twitter:description" content="On-device dual-barrier threat filtering, multi-protocol proxy tunneling, and hardware credential encryption on Android.">
+  <meta name="twitter:description" content="Android client for your own SOCKS5, HTTP or Shadowsocks server, with DNS-over-HTTPS and encrypted credential storage.">
   <meta name="twitter:image" content="https://nborkar88.github.io/netra-site/assets/icon_512.png">
 
   <!-- Favicons -->
@@ -45,14 +45,14 @@
         "name": "Netra",
         "operatingSystem": "Android 8.0 and higher",
         "applicationCategory": "SecurityApplication, NetworkingApplication",
-        "description": "On-device privacy tunnel and network proxy utility for Android with multi-protocol support (SOCKS5, HTTP, Shadowsocks), dual-barrier threat protection, and real-time traffic inspection.",
+        "description": "On-device privacy tunnel and network proxy utility for Android with multi-protocol support (SOCKS5, HTTP, Shadowsocks), DNS-over-HTTPS, optional tracker blocking and traffic inspection.",
         "offers": [
           {
             "@type": "Offer",
             "name": "Netra Free",
             "price": "0.00",
             "priceCurrency": "INR",
-            "description": "Free tier: threat protection, default secure DoH node, traffic analytics."
+            "description": "Free tier: one SOCKS5 or HTTP server of your own, and a built-in Direct node with DNS-over-HTTPS."
           },
           {
             "@type": "Offer",
@@ -100,10 +100,10 @@
           },
           {
             "@type": "Question",
-            "name": "How does Netra's on-device threat protection work without a remote VPN server?",
+            "name": "How does Netra's on-device tracker blocking work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Netra uses Android's local VpnService interface to intercept network packets on-device. When apps issue DNS queries, Netra matches domain names against an in-memory database of 80,000+ community threat definitions in sub-millisecond time. Known adware and tracking domains are instantly resolved to 0.0.0.0, blackholing them before connections leave your device."
+              "text": "Tracker blocking is a Pro feature and is off until you turn it on. When an app looks up a domain on the tracker list, Netra answers with 0.0.0.0 on your device, so the connection is never made. It does not block ads."
             }
           },
           {
@@ -173,7 +173,7 @@
         </h1>
 
         <p class="hero-subtitle">
-          Take full control of your Android network traffic. Shield against intrusive adware and covert telemetry with local dual-barrier threat filtering, while routing connections seamlessly through SOCKS5, HTTP CONNECT, and Shadowsocks tunnels.
+          Route your Android phone through your own SOCKS5, HTTP CONNECT or Shadowsocks server. You bring the server; Netra checks that it answers and tells you when it doesn't.
         </p>
 
         <div class="hero-cta">
@@ -190,8 +190,8 @@
 
         <div class="hero-metrics">
           <div class="metric-item">
-            <span class="metric-val">80,000+</span>
-            <span class="metric-lbl">Threat Rules</span>
+            <span class="metric-val">3</span>
+            <span class="metric-lbl">Proxy Protocols</span>
           </div>
           <div class="metric-item">
             <span class="metric-val">&lt; 1 ms</span>
@@ -231,9 +231,9 @@
         <!-- Feature 1 -->
         <div class="feature-card">
           <div class="feature-icon-wrapper icon-blue">🛡️</div>
-          <h3>Dual-Barrier Threat Protection</h3>
-          <p>Primary fast-path UDP 53 DNS blackholing synthesizes instant <code>0.0.0.0</code> responses, while a secondary TCP RST safety net halts leaked sockets before a byte leaves your device.</p>
-          <span class="feature-tag">80k+ Unified Threat Rules</span>
+          <h3>Tracker Blocking (Pro)</h3>
+          <p>Stops analytics and tracking domains on your device by answering their DNS lookups with <code>0.0.0.0</code>. It does not block ads.</p>
+          <span class="feature-tag">On-Device</span>
         </div>
 
         <!-- Feature 2 -->
@@ -248,7 +248,7 @@
         <div class="feature-card">
           <div class="feature-icon-wrapper icon-purple">📊</div>
           <h3>Real-Time Flow Inspector & Analytics</h3>
-          <p>Inspect every packet in flight. Monitor live uplink and downlink throughput, protocol distribution (TCP / UDP / DNS), and review detailed reasons for blocked threat domains.</p>
+          <p>Inspect every packet in flight. Monitor live uplink and downlink throughput, protocol distribution (TCP / UDP / DNS), and see why a tracker domain was blocked.</p>
           <span class="feature-tag">Live Telemetry</span>
         </div>
 
@@ -280,7 +280,7 @@
         <div class="feature-card">
           <div class="feature-icon-wrapper icon-orange">📲</div>
           <h3>Per-App VPN Bypass</h3>
-          <p>Some media, carrier, or ad-supported apps refuse to open when active network protection is detected. Netra lets you exclude any installed app from the tunnel with a single toggle — no root needed. Every other app keeps full protection.</p>
+          <p>Some media and carrier apps refuse to open when active network protection is detected. Netra lets you exclude any installed app from the tunnel with a single toggle — no root needed. Every other app keeps full protection.</p>
           <span class="feature-tag">App Exclusion List</span>
         </div>
 
@@ -320,7 +320,7 @@
           <div class="pipeline-step">
             <span class="step-num">Step 2</span>
             <h4>Fast-Path DNS</h4>
-            <p>Port 53 queries matched against 80k rules in a Radix Trie. Threat domains return <code>0.0.0.0</code> immediately.</p>
+            <p>With tracker blocking on, DNS lookups are matched against the tracker list. Listed domains return <code>0.0.0.0</code>.</p>
           </div>
 
           <div class="pipeline-arrow">➔</div>
@@ -367,7 +367,7 @@
         <figure class="screenshot-card" data-category="dashboard">
           <img src="assets/screenshots/screen_dashboard.png" alt="Netra Active Dashboard Screen" loading="lazy">
           <figcaption>Active Dashboard</figcaption>
-          <span class="caption-sub">One-tap connect, live speeds & threat counter</span>
+          <span class="caption-sub">One-tap connect, server status & live speeds</span>
         </figure>
 
         <!-- Screen 2: Nodes -->
@@ -384,11 +384,11 @@
           <span class="caption-sub">Peak bandwidth telemetry & protocol distribution</span>
         </figure>
 
-        <!-- Screen 4: Blocked Inspector -->
-        <figure class="screenshot-card" data-category="traffic">
-          <img src="assets/screenshots/screen_blocked.png" alt="Netra Blocked Flows Inspector" loading="lazy">
-          <figcaption>Flow-Level Threat Filter</figcaption>
-          <span class="caption-sub">Isolated DNS blackholing of tracking endpoints</span>
+        <!-- Screen 4: Server problem -->
+        <figure class="screenshot-card" data-category="dashboard">
+          <img src="assets/screenshots/screen_server_problem.png" alt="Netra explaining why the server can't be reached" loading="lazy">
+          <figcaption>Server Check</figcaption>
+          <span class="caption-sub">Says what's wrong when your server doesn't answer</span>
         </figure>
 
         <!-- Screen 5: Settings -->
@@ -459,7 +459,7 @@
                 <td><strong>VPN Service</strong></td>
                 <td><code>BIND_VPN_SERVICE</code></td>
                 <td><span class="badge-tag badge-required">Mandatory</span></td>
-                <td>Instantiates local TUN interface for on-device threat filtering and proxy socket routing.</td>
+                <td>Instantiates local TUN interface for proxy routing and optional tracker blocking.</td>
               </tr>
               <tr>
                 <td><strong>Internet Access</strong></td>
@@ -515,11 +515,11 @@
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>How does threat protection work without routing to an external VPN server?</span>
+            <span>How does tracker blocking work?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Unlike commercial VPN services that route all your traffic to their remote cloud servers, Netra runs a local packet engine directly on your phone via Android's local <code>VpnService</code>. When apps resolve domains, Netra intercepts the DNS request and checks it against 80,000+ threat definitions compiled into an in-memory Radix Trie. If matched, it returns <code>0.0.0.0</code> immediately, neutralizing the threat before any network data leaves your device.</p>
+            <p>Tracker blocking is a Pro feature and is off until you turn it on. When an app looks up a domain on the tracker list, Netra answers with <code>0.0.0.0</code> on your device, so the connection is never made. It does not block ads.</p>
           </div>
         </div>
 
@@ -549,7 +549,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>No. Netra was built with high-efficiency Kotlin coroutines, direct NIO byte buffers, and memory-optimized Radix Tries that consume under 8MB of RAM for 80,000+ rules. By dropping ads and tracking scripts before their multi-megabyte payloads can download, Netra often improves overall page load speeds and saves mobile cellular data.</p>
+            <p>Like any VPN app, Netra uses some battery because all traffic passes through it. The speed you get depends mostly on your own server.</p>
           </div>
         </div>
 
@@ -569,7 +569,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Netra follows a <strong>freemium model</strong>. The <strong>free tier</strong> is fully functional and includes on-device threat & adware shield, one pre-configured secure DoH node, and real-time traffic analytics — all with zero logs and no account required.</p>
+            <p>Netra follows a <strong>freemium model</strong>. The <strong>free tier</strong> includes one SOCKS5 or HTTP server of your own and a built-in Direct node with DNS-over-HTTPS. No account is required.</p>
             <p style="margin-top: 0.5rem;"><strong>Netra Pro</strong> is available for <strong>₹99/month</strong> or <strong>₹999/year</strong> (~16% discount) via Google Play. It unlocks: unlimited custom proxy nodes (SOCKS5, Shadowsocks AEAD, HTTP), cross-app tracker protection, smart split tunneling (per-app proxy bypass), the custom routing rules engine (domain/CIDR rules), and the full live traffic inspector. The subscription is managed entirely through Google Play — cancel anytime.</p>
           </div>
         </div>
@@ -606,7 +606,7 @@
         <div class="features-grid" style="grid-template-columns: 1fr;">
           <div class="feature-card">
             <h4>Privacy-First Architecture</h4>
-            <p>Engineered without centralized surveillance relays. All traffic routing and threat blocking execute directly in device memory.</p>
+            <p>Engineered without centralized surveillance relays. Traffic goes from your device to your own server, or directly to its destination.</p>
           </div>
           <div class="feature-card">
             <h4>Zero Monetization of User Data</h4>
@@ -696,7 +696,7 @@
       <div class="section-header" style="margin-bottom: 2rem;">
         <div class="badge-pill">Get Started</div>
         <h2>Ready to Secure Your Android Network?</h2>
-        <p>Experience high-speed proxy tunneling and zero-latency on-device threat protection today.</p>
+        <p>Have a SOCKS5, HTTP or Shadowsocks server? Connect your phone to it.</p>
       </div>
       <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
         <a href="https://play.google.com/store/apps/details?id=com.navarambhalabs.netra" class="btn btn-primary" style="font-size: 1.05rem; padding: 0.85rem 1.75rem;" aria-label="Download Netra on Google Play">
