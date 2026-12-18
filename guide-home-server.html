@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Use a home computer or Raspberry Pi as your proxy server for Netra — Netra</title>
+  <meta name="description" content="Step-by-step: run Shadowsocks or SOCKS5 on a Raspberry Pi or home Linux computer, forward the port, and connect to your home internet from anywhere with Netra on Android.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Navarambha Labs">
+  <link rel="canonical" href="https://nborkar88.github.io/netra-site/guide-home-server.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Use a computer at home as your server">
+  <meta property="og:description" content="Step-by-step: run Shadowsocks or SOCKS5 on a Raspberry Pi or home Linux computer, forward the port, and connect to your home internet from anywhere with Netra on Android.">
+  <meta property="og:url" content="https://nborkar88.github.io/netra-site/guide-home-server.html">
+  <meta property="og:image" content="https://nborkar88.github.io/netra-site/assets/icon_512.png">
+  <link rel="icon" type="image/png" href="assets/icon_512.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+        <span>Netra</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="guides.html" class="active">Setup guides</a></li>
+          <li><a href="index.html#screenshots">Screenshots</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <a href="index.html#download" class="btn btn-primary">Get Netra</a>
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-header">
+    <div class="container">
+      <div class="badge-pill">Setup guide</div>
+      <h1 class="hero-title" style="margin-top: 0.75rem; font-size: 2.5rem;">Use a computer at home as your server</h1>
+      <div class="legal-meta">
+        <span><strong>For:</strong> Raspberry Pi OS, Debian 12 or Ubuntu 24.04</span>
+        <span><strong>Time:</strong> about 20 minutes</span>
+        <span><strong>Netra plan:</strong> Pro (Shadowsocks) or Free (SOCKS5)</span>
+        <span><strong>Last Updated:</strong> December 18, 2026 (app 1.0.8)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="legal-body">
+    <div class="container">
+      <div class="legal-grid">
+        <aside class="legal-toc">
+          <h4>On this page</h4>
+          <ul>
+            <li><a href="#need">1. What you need</a></li>
+            <li><a href="#cgnat">2. Can your home be reached?</a></li>
+            <li><a href="#install">3. Install the server</a></li>
+            <li><a href="#address">4. Fixed address at home</a></li>
+            <li><a href="#forward">5. Port forwarding</a></li>
+            <li><a href="#ddns">6. A name for your home IP</a></li>
+            <li><a href="#netra">7. Add it in Netra</a></li>
+            <li><a href="#test">8. Test from outside</a></li>
+            <li><a href="#notes">9. Good to know</a></li>
+          </ul>
+        </aside>
+        <article class="legal-content guide-content">
+
+          <div class="callout-box">
+            <strong>What you'll end up with:</strong> a computer at home, such as a Raspberry Pi or an old laptop running Linux, acting as your server. When you're away, for example on public Wi-Fi, Netra sends your phone's traffic through your home internet connection, and websites see your home IP address.
+          </div>
+
+          <h2 id="need">1. What you need</h2>
+          <ul>
+            <li>A computer that stays on at home, running <strong>Raspberry Pi OS</strong> (Debian 12 based), <strong>Debian 12</strong> or <strong>Ubuntu 24.04</strong>.</li>
+            <li>Access to your home router's settings.</li>
+            <li>An internet connection that can accept incoming connections. Step 2 shows how to check.</li>
+          </ul>
+
+          <h2 id="cgnat">2. Check that your home can be reached from outside</h2>
+          <p>Many internet providers share one public IP address between many homes (called <em>CGNAT</em>). Then nothing outside can reach your home computer, and this guide won't work.</p>
+          <ol>
+            <li>In your router's settings, find its <strong>WAN</strong> or <strong>Internet</strong> IP address.</li>
+            <li>On a device on your home Wi-Fi, open any "what is my IP" website.</li>
+          </ol>
+          <p>If the two addresses are the same, you can continue. If they differ, or the router's address starts with <code>100.64</code> to <code>100.127</code>, <code>10.</code>, <code>172.16</code> to <code>172.31</code> or <code>192.168.</code>, you're behind CGNAT or a second router, and port forwarding won't reach your computer. Ask your provider for a public IP address (some charge for a static IP), or use a VPS with the <a href="guide-shadowsocks-server.html">Shadowsocks</a> or <a href="guide-socks5-server.html">SOCKS5</a> guide instead.</p>
+
+          <h2 id="install">3. Install the server on your home computer</h2>
+          <p>Use <strong>Shadowsocks</strong>, because your traffic crosses networks you don't control, like public Wi-Fi. Follow steps 2 and 3 of the <a href="guide-shadowsocks-server.html#install">Shadowsocks guide</a> on your home computer, then come back here. Shadowsocks servers need Netra Pro.</p>
+          <p>On the free plan you can follow the <a href="guide-socks5-server.html#install">SOCKS5 guide</a> instead (steps 2 to 4), but that connection isn't encrypted between your phone and your home.</p>
+
+          <h2 id="address">4. Give the computer a fixed address at home</h2>
+          <p>Find the computer's address on your home network:</p>
+          <pre><code>hostname -I</code></pre>
+          <p>The first address, for example <code>192.168.1.50</code>, is the one you need. In your router, reserve this address for the computer so it doesn't change. Routers call this <em>DHCP reservation</em>, <em>static lease</em> or <em>address binding</em>.</p>
+
+          <h2 id="forward">5. Forward the port in your router</h2>
+          <p>In your router, look for <em>Port forwarding</em>, <em>Virtual server</em> or <em>NAT</em>, and add a rule:</p>
+          <ul>
+            <li><strong>Protocol:</strong> TCP</li>
+            <li><strong>External port:</strong> 8388 (1080 for SOCKS5)</li>
+            <li><strong>Internal address:</strong> the computer's address from step 4</li>
+            <li><strong>Internal port:</strong> the same as the external port</li>
+          </ul>
+          <p>Only forward this one port.</p>
+
+          <h2 id="ddns">6. Get a name that follows your home IP</h2>
+          <p>Most home IP addresses change from time to time. Turn on <strong>Dynamic DNS</strong> (DDNS) in your router, or use a DDNS service, to get a name such as <code>myhome.example.net</code> that always points to your current home address. Use that name in Netra instead of an IP address.</p>
+
+          <h2 id="netra">7. Add the server in Netra</h2>
+          <p>Add the server as described in the <a href="guide-shadowsocks-server.html#netra">Shadowsocks guide</a> (or the <a href="guide-socks5-server.html#netra">SOCKS5 guide</a>), with your DDNS name as the <strong>Server Address</strong>.</p>
+
+          <h2 id="test">8. Test it from outside your home</h2>
+          <p>Turn off Wi-Fi on your phone so it uses mobile data, then connect in Netra. Many routers can't connect a device at home to its own public address, so a test on your home Wi-Fi can fail even when everything is set up correctly.</p>
+          <p>Open a "what is my IP" website on your phone. It should show your home IP address.</p>
+
+          <h2 id="notes">9. Good to know</h2>
+          <ul>
+            <li>Android runs one VPN app at a time, so Netra can't run at the same time as another VPN app.</li>
+            <li>Your phone's speed through the server is limited by your home connection's <em>upload</em> speed.</li>
+            <li>If the computer is off or the power goes out, Netra shows <strong>SERVER PROBLEM</strong>. Disconnect, or choose another server, until it's back.</li>
+            <li>Keep the computer updated: <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</li>
+          </ul>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+            <span>Netra</span>
+          </div>
+          <p>Bring-your-own-server proxy client for Android. No browsing logs.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Setup guides</h5>
+          <ul>
+            <li><a href="guide-shadowsocks-server.html">Shadowsocks server</a></li>
+            <li><a href="guide-socks5-server.html">SOCKS5 server</a></li>
+            <li><a href="guide-home-server.html">Home server</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal & Security</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="index.html#transparency">VpnService Disclosure</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="mailto:nileshborkar@live.com">Contact Developer</a></li>
+            <li><a href="index.html#download">Get Netra</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Navarambha Labs. Developed by Nilesh Borkar. All Rights Reserved.</p>
+        <p>Crafted with privacy in mind</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

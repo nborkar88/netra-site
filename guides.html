@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup guides: your own proxy server for Netra — Netra</title>
+  <meta name="description" content="Guides to set up your own Shadowsocks or SOCKS5 server on a VPS or at home, and connect to it from Android with Netra.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Navarambha Labs">
+  <link rel="canonical" href="https://nborkar88.github.io/netra-site/guides.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Set up your own server">
+  <meta property="og:description" content="Guides to set up your own Shadowsocks or SOCKS5 server on a VPS or at home, and connect to it from Android with Netra.">
+  <meta property="og:url" content="https://nborkar88.github.io/netra-site/guides.html">
+  <meta property="og:image" content="https://nborkar88.github.io/netra-site/assets/icon_512.png">
+  <link rel="icon" type="image/png" href="assets/icon_512.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+        <span>Netra</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="guides.html" class="active">Setup guides</a></li>
+          <li><a href="index.html#screenshots">Screenshots</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <a href="index.html#download" class="btn btn-primary">Get Netra</a>
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-header">
+    <div class="container">
+      <div class="badge-pill">Setup guides</div>
+      <h1 class="hero-title" style="margin-top: 0.75rem; font-size: 2.5rem;">Set up your own server</h1>
+      <div class="legal-meta">
+        <span><strong>Guides:</strong> 3</span>
+        <span><strong>Last Updated:</strong> December 18, 2026 (app 1.0.8)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="legal-body">
+    <div class="container">
+      <div class="legal-grid">
+        <aside class="legal-toc">
+          <h4>On this page</h4>
+          <ul>
+            <li><a href="#which">Which guide is for you?</a></li>
+            <li><a href="#already">Already have a server?</a></li>
+          </ul>
+        </aside>
+        <article class="legal-content guide-content">
+
+          <div class="callout-box">
+            <strong>Netra doesn't include servers. You bring your own.</strong> These guides show how to set one up yourself and connect to it from your Android phone.
+          </div>
+          <h2 id="which">Which guide is for you?</h2>
+          <div class="guide-cards">
+            <a class="guide-card" href="guide-shadowsocks-server.html">
+              <h3>Shadowsocks server on a VPS</h3>
+              <p>Encrypted between your phone and the server. The best choice for most people. Needs Netra Pro.</p>
+              <span class="guide-card-meta">Ubuntu 24.04 / Debian 12 · about 10 minutes</span>
+            </a>
+            <a class="guide-card" href="guide-socks5-server.html">
+              <h3>SOCKS5 proxy on a VPS</h3>
+              <p>Password-protected but not encrypted. Works on Netra's free plan.</p>
+              <span class="guide-card-meta">Ubuntu 24.04 / Debian 12 · about 10 minutes</span>
+            </a>
+            <a class="guide-card" href="guide-home-server.html">
+              <h3>A computer at home</h3>
+              <p>Use your home internet connection from anywhere, with a Raspberry Pi or an old laptop.</p>
+              <span class="guide-card-meta">Raspberry Pi OS / Debian / Ubuntu · about 20 minutes</span>
+            </a>
+          </div>
+          <h2 id="already">Already have a server?</h2>
+          <p>Netra works with SOCKS5, HTTP (CONNECT) and Shadowsocks servers. Supported Shadowsocks ciphers are chacha20-ietf-poly1305, aes-256-gcm and aes-128-gcm, without plugins. In Netra, open <strong>Nodes</strong> and tap <strong>Add your server</strong>, or <strong>Import link</strong> for <code>ss://</code>, <code>socks5://</code> and <code>http://</code> links.</p>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+            <span>Netra</span>
+          </div>
+          <p>Bring-your-own-server proxy client for Android. No browsing logs.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Setup guides</h5>
+          <ul>
+            <li><a href="guide-shadowsocks-server.html">Shadowsocks server</a></li>
+            <li><a href="guide-socks5-server.html">SOCKS5 server</a></li>
+            <li><a href="guide-home-server.html">Home server</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal & Security</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="index.html#transparency">VpnService Disclosure</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="mailto:nileshborkar@live.com">Contact Developer</a></li>
+            <li><a href="index.html#download">Get Netra</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Navarambha Labs. Developed by Nilesh Borkar. All Rights Reserved.</p>
+        <p>Crafted with privacy in mind</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

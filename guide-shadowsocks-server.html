@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set up your own Shadowsocks server for Netra (Ubuntu / Debian) — Netra</title>
+  <meta name="description" content="Step-by-step: install a Shadowsocks server on an Ubuntu 24.04 or Debian 12 VPS and connect to it from Android with Netra.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Navarambha Labs">
+  <link rel="canonical" href="https://nborkar88.github.io/netra-site/guide-shadowsocks-server.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Set up your own Shadowsocks server">
+  <meta property="og:description" content="Step-by-step: install a Shadowsocks server on an Ubuntu 24.04 or Debian 12 VPS and connect to it from Android with Netra.">
+  <meta property="og:url" content="https://nborkar88.github.io/netra-site/guide-shadowsocks-server.html">
+  <meta property="og:image" content="https://nborkar88.github.io/netra-site/assets/icon_512.png">
+  <link rel="icon" type="image/png" href="assets/icon_512.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+        <span>Netra</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="guides.html" class="active">Setup guides</a></li>
+          <li><a href="index.html#screenshots">Screenshots</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <a href="index.html#download" class="btn btn-primary">Get Netra</a>
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-header">
+    <div class="container">
+      <div class="badge-pill">Setup guide</div>
+      <h1 class="hero-title" style="margin-top: 0.75rem; font-size: 2.5rem;">Set up your own Shadowsocks server</h1>
+      <div class="legal-meta">
+        <span><strong>For:</strong> Ubuntu 24.04 or Debian 12 server</span>
+        <span><strong>Time:</strong> about 10 minutes</span>
+        <span><strong>Netra plan:</strong> Pro</span>
+        <span><strong>Last Updated:</strong> December 18, 2026 (app 1.0.8)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="legal-body">
+    <div class="container">
+      <div class="legal-grid">
+        <aside class="legal-toc">
+          <h4>On this page</h4>
+          <ul>
+            <li><a href="#need">1. What you need</a></li>
+            <li><a href="#install">2. Install Shadowsocks</a></li>
+            <li><a href="#configure">3. Settings and password</a></li>
+            <li><a href="#firewall">4. Open the port</a></li>
+            <li><a href="#link">5. Link for Netra</a></li>
+            <li><a href="#netra">6. Add it in Netra</a></li>
+            <li><a href="#connect">7. Connect and check</a></li>
+            <li><a href="#problems">8. If it doesn't work</a></li>
+            <li><a href="#safe">9. Keep it safe</a></li>
+          </ul>
+        </aside>
+        <article class="legal-content guide-content">
+
+          <div class="callout-box">
+            <strong>What you'll end up with:</strong> your own Shadowsocks server, and Netra on your phone sending its traffic through it. Traffic between your phone and the server is encrypted, and websites see the server's IP address instead of yours. It takes about 10 minutes.
+          </div>
+          <p><strong>Shadowsocks servers need Netra Pro.</strong> On the free plan, follow the <a href="guide-socks5-server.html">SOCKS5 guide</a> instead.</p>
+
+          <h2 id="need">1. What you need</h2>
+          <ul>
+            <li>A small Linux server (VPS) running <strong>Ubuntu 24.04</strong> or <strong>Debian 12</strong>, with a public IPv4 address. The smallest plan is enough. Pick a location near you for speed.</li>
+            <li>A way to log in to it over SSH. Most providers show the command, for example <code>ssh root@203.0.113.10</code>.</li>
+            <li>Netra 1.0.8 or later with Netra Pro.</li>
+          </ul>
+          <p class="guide-note">Navarambha Labs doesn't sell or run servers, and isn't paid by any server provider. Any provider that offers Ubuntu or Debian works.</p>
+          <p>In this guide, <code>203.0.113.10</code> stands for your server's IP address. Replace it with your own.</p>
+
+          <h2 id="install">2. Install Shadowsocks</h2>
+          <p>Log in to your server and run:</p>
+          <pre><code>sudo apt update
+sudo apt install -y shadowsocks-libev openssl</code></pre>
+          <p>If you're logged in as <code>root</code>, you can leave out <code>sudo</code>.</p>
+
+          <h2 id="configure">3. Create the settings and a password</h2>
+          <p>Copy all of this in one go. It makes a random password, saves the settings and starts the server:</p>
+          <pre><code>PASS=$(openssl rand -base64 24)
+sudo tee /etc/shadowsocks-libev/config.json &gt; /dev/null &lt;&lt;EOF
+{
+  &quot;server&quot;: &quot;0.0.0.0&quot;,
+  &quot;server_port&quot;: 8388,
+  &quot;password&quot;: &quot;$PASS&quot;,
+  &quot;method&quot;: &quot;chacha20-ietf-poly1305&quot;,
+  &quot;mode&quot;: &quot;tcp_only&quot;,
+  &quot;timeout&quot;: 300
+}
+EOF
+sudo systemctl restart shadowsocks-libev
+sudo systemctl enable shadowsocks-libev
+echo &quot;Password: $PASS&quot;</code></pre>
+          <p>Write down the password it prints. Netra only sends TCP traffic through your server, so <code>tcp_only</code> is all it needs.</p>
+          <p>Check that it's running. The output should say <strong>active (running)</strong>:</p>
+          <pre><code>sudo systemctl status shadowsocks-libev --no-pager</code></pre>
+
+          <h2 id="firewall">4. Open the port</h2>
+          <p>If the server's own firewall is on (<code>sudo ufw status</code> says <em>active</em>), allow the port:</p>
+          <pre><code>sudo ufw allow 8388/tcp</code></pre>
+          <p>Many providers also have a firewall in their web dashboard, often called a <em>firewall</em> or <em>security group</em>. Allow incoming <strong>TCP 8388</strong> there too.</p>
+
+          <h2 id="link">5. Make a link for Netra (optional)</h2>
+          <p>A link saves typing on the phone. In the same SSH session, put in your server's IP and run:</p>
+          <pre><code>SERVER_IP=203.0.113.10
+echo &quot;ss://$(printf &#x27;%s&#x27; &quot;chacha20-ietf-poly1305:$PASS&quot; | base64 -w0 | tr &#x27;+/&#x27; &#x27;-_&#x27; | tr -d &#x27;=&#x27;)@$SERVER_IP:8388#My%20server&quot;</code></pre>
+          <p>It prints a link that starts with <code>ss://</code>. Get it onto your phone in a private way, for example a note to yourself. Anyone with this link can use your server.</p>
+
+          <h2 id="netra">6. Add the server in Netra</h2>
+          <p><strong>With the link:</strong> open the <strong>Nodes</strong> tab, tap <strong>Import link</strong> (or <strong>⋮ → Import Subscription</strong>), paste the link and import it.</p>
+          <p><strong>By hand:</strong> open <strong>Nodes</strong>, tap <strong>Add your server</strong> (or <strong>⋮ → Add Node Manually</strong>) and fill in:</p>
+          <ul>
+            <li><strong>Protocol:</strong> SS</li>
+            <li><strong>Server Address:</strong> your server's IP, for example 203.0.113.10</li>
+            <li><strong>Server Port:</strong> 8388</li>
+            <li><strong>Password:</strong> the password from step 3</li>
+            <li><strong>Cipher:</strong> chacha20-ietf-poly1305</li>
+          </ul>
+          <p>Tap <strong>Save</strong>. Your first server is selected automatically. If you already had another server, tap this one to select it.</p>
+
+          <h2 id="connect">7. Connect and check</h2>
+          <p>Go to the <strong>Dashboard</strong> and tap Connect. Netra checks the server first and shows <strong>CHECKING SERVER...</strong>, then <strong>CONNECTED</strong> with "Using your server" and its name.</p>
+          <p>To confirm, open any "what is my IP" website in your phone's browser. It should show your server's IP address.</p>
+
+          <h2 id="problems">8. If it doesn't work</h2>
+          <ul>
+            <li><strong>"… refused the connection":</strong> the server isn't running, or the port is wrong. Run <code>sudo systemctl status shadowsocks-libev --no-pager</code> and <code>sudo journalctl -u shadowsocks-libev -n 30 --no-pager</code> to see why.</li>
+            <li><strong>"No answer from …":</strong> a firewall is blocking the port, usually the provider's dashboard firewall from step 4. Some Wi-Fi networks also block unusual ports. Try mobile data.</li>
+            <li><strong>CONNECTED, but pages don't load:</strong> the password or cipher doesn't match. Shadowsocks servers don't tell apps that a password is wrong, so Netra can't show it. Check both in Netra (tap the server's edit button).</li>
+          </ul>
+
+          <h2 id="safe">9. Keep it safe</h2>
+          <ul>
+            <li>Install updates now and then: <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</li>
+            <li>Anyone with your password can use your server and its bandwidth. To change it, run step 3 again and update the password in Netra.</li>
+            <li>Your server provider can see which sites your server connects to, just as your mobile network could before. Pick a provider you trust.</li>
+          </ul>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+            <span>Netra</span>
+          </div>
+          <p>Bring-your-own-server proxy client for Android. No browsing logs.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Setup guides</h5>
+          <ul>
+            <li><a href="guide-shadowsocks-server.html">Shadowsocks server</a></li>
+            <li><a href="guide-socks5-server.html">SOCKS5 server</a></li>
+            <li><a href="guide-home-server.html">Home server</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal & Security</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="index.html#transparency">VpnService Disclosure</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="mailto:nileshborkar@live.com">Contact Developer</a></li>
+            <li><a href="index.html#download">Get Netra</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Navarambha Labs. Developed by Nilesh Borkar. All Rights Reserved.</p>
+        <p>Crafted with privacy in mind</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

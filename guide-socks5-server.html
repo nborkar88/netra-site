@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set up your own SOCKS5 proxy for Netra with Dante (Ubuntu / Debian) — Netra</title>
+  <meta name="description" content="Step-by-step: install a password-protected SOCKS5 proxy (Dante) on an Ubuntu 24.04 or Debian 12 VPS and use it on Android with Netra&#x27;s free plan.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Navarambha Labs">
+  <link rel="canonical" href="https://nborkar88.github.io/netra-site/guide-socks5-server.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Set up your own SOCKS5 proxy">
+  <meta property="og:description" content="Step-by-step: install a password-protected SOCKS5 proxy (Dante) on an Ubuntu 24.04 or Debian 12 VPS and use it on Android with Netra&#x27;s free plan.">
+  <meta property="og:url" content="https://nborkar88.github.io/netra-site/guide-socks5-server.html">
+  <meta property="og:image" content="https://nborkar88.github.io/netra-site/assets/icon_512.png">
+  <link rel="icon" type="image/png" href="assets/icon_512.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+        <span>Netra</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="guides.html" class="active">Setup guides</a></li>
+          <li><a href="index.html#screenshots">Screenshots</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+        <a href="index.html#download" class="btn btn-primary">Get Netra</a>
+        <button id="mobileToggle" class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="legal-header">
+    <div class="container">
+      <div class="badge-pill">Setup guide</div>
+      <h1 class="hero-title" style="margin-top: 0.75rem; font-size: 2.5rem;">Set up your own SOCKS5 proxy</h1>
+      <div class="legal-meta">
+        <span><strong>For:</strong> Ubuntu 24.04 or Debian 12 server</span>
+        <span><strong>Time:</strong> about 10 minutes</span>
+        <span><strong>Netra plan:</strong> Free</span>
+        <span><strong>Last Updated:</strong> December 18, 2026 (app 1.0.8)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="legal-body">
+    <div class="container">
+      <div class="legal-grid">
+        <aside class="legal-toc">
+          <h4>On this page</h4>
+          <ul>
+            <li><a href="#need">1. What you need</a></li>
+            <li><a href="#install">2. Install Dante</a></li>
+            <li><a href="#user">3. Proxy login</a></li>
+            <li><a href="#configure">4. Settings</a></li>
+            <li><a href="#firewall">5. Open the port</a></li>
+            <li><a href="#netra">6. Add it in Netra</a></li>
+            <li><a href="#connect">7. Connect and check</a></li>
+            <li><a href="#problems">8. If it doesn't work</a></li>
+            <li><a href="#safe">9. Keep it safe</a></li>
+          </ul>
+        </aside>
+        <article class="legal-content guide-content">
+
+          <div class="callout-box">
+            <strong>What you'll end up with:</strong> your own SOCKS5 proxy with a username and password, and Netra on your phone sending its traffic through it. Websites see the server's IP address instead of yours. This works on Netra's free plan. It takes about 10 minutes.
+          </div>
+          <div class="callout-box callout-warning">
+            <strong>SOCKS5 isn't encrypted.</strong> Traffic between your phone and the server, including the proxy username and password, can be read by anyone on the network in between. Websites that use HTTPS stay encrypted from end to end. Use a password you don't use anywhere else. For an encrypted connection, use the <a href="guide-shadowsocks-server.html">Shadowsocks guide</a> (Netra Pro).
+          </div>
+
+          <h2 id="need">1. What you need</h2>
+          <ul>
+            <li>A small Linux server (VPS) running <strong>Ubuntu 24.04</strong> or <strong>Debian 12</strong>, with a public IPv4 address. The smallest plan is enough.</li>
+            <li>A way to log in to it over SSH, for example <code>ssh root@203.0.113.10</code>.</li>
+            <li>Netra 1.0.8 or later. The free plan includes one SOCKS5 or HTTP server.</li>
+          </ul>
+          <p class="guide-note">Navarambha Labs doesn't sell or run servers, and isn't paid by any server provider. Any provider that offers Ubuntu or Debian works.</p>
+          <p>In this guide, <code>203.0.113.10</code> stands for your server's IP address. Replace it with your own.</p>
+
+          <h2 id="install">2. Install the Dante SOCKS5 server</h2>
+          <pre><code>sudo apt update
+sudo apt install -y dante-server</code></pre>
+          <p>Installing may end with a message that the <code>danted</code> service failed to start. That's expected: it has no settings yet.</p>
+
+          <h2 id="user">3. Create a login for the proxy</h2>
+          <p>This makes a user called <code>netra</code> that can only log in to the proxy, not to the server:</p>
+          <pre><code>sudo useradd --system --no-create-home --shell /usr/sbin/nologin netra
+sudo passwd netra</code></pre>
+          <p>Type a new password twice. Letters and numbers only makes it easier to type on the phone.</p>
+
+          <h2 id="configure">4. Create the settings</h2>
+          <p>Copy all of this in one go. It finds the server's network interface, saves the settings and starts the proxy on port 1080:</p>
+          <pre><code>IFACE=$(ip route show default | awk &#x27;{print $5; exit}&#x27;)
+sudo tee /etc/danted.conf &gt; /dev/null &lt;&lt;EOF
+logoutput: syslog
+internal: 0.0.0.0 port = 1080
+external: $IFACE
+clientmethod: none
+socksmethod: username
+user.privileged: root
+user.unprivileged: nobody
+client pass {
+  from: 0.0.0.0/0 to: 0.0.0.0/0
+}
+socks pass {
+  from: 0.0.0.0/0 to: 0.0.0.0/0
+  command: connect
+}
+EOF
+sudo systemctl restart danted
+sudo systemctl enable danted</code></pre>
+          <p><code>socksmethod: username</code> means only someone with the login from step 3 can use the proxy. Check that it's running. The output should say <strong>active (running)</strong>:</p>
+          <pre><code>sudo systemctl status danted --no-pager</code></pre>
+
+          <h2 id="firewall">5. Open the port</h2>
+          <p>If the server's own firewall is on (<code>sudo ufw status</code> says <em>active</em>), allow the port:</p>
+          <pre><code>sudo ufw allow 1080/tcp</code></pre>
+          <p>Also allow incoming <strong>TCP 1080</strong> in your provider's dashboard firewall or security group, if it has one.</p>
+
+          <h2 id="netra">6. Add the server in Netra</h2>
+          <p>Open the <strong>Nodes</strong> tab, tap <strong>Add your server</strong> (or <strong>⋮ → Add Node Manually</strong>) and fill in:</p>
+          <ul>
+            <li><strong>Protocol:</strong> SOCKS5</li>
+            <li><strong>Server Address:</strong> your server's IP, for example 203.0.113.10</li>
+            <li><strong>Server Port:</strong> 1080</li>
+            <li><strong>Username:</strong> netra</li>
+            <li><strong>Password:</strong> the password from step 3</li>
+          </ul>
+          <p>Tap <strong>Save</strong>. Your first server is selected automatically.</p>
+          <p>You can also import it as a link with <strong>Import link</strong>: <code>socks5://netra:PASSWORD@203.0.113.10:1080#My%20server</code>. If the password has symbols, adding it by hand is easier.</p>
+
+          <h2 id="connect">7. Connect and check</h2>
+          <p>Go to the <strong>Dashboard</strong> and tap Connect. Netra checks the server and the login first, then shows <strong>CONNECTED</strong> with "Using your server" and its name.</p>
+          <p>To confirm, open any "what is my IP" website in your phone's browser. It should show your server's IP address.</p>
+
+          <h2 id="problems">8. If it doesn't work</h2>
+          <ul>
+            <li><strong>"The server didn't accept the username or password":</strong> check the username is <code>netra</code>, or set a new password with <code>sudo passwd netra</code> and enter it again in Netra.</li>
+            <li><strong>"This server needs a username and password":</strong> fill in both fields in Netra.</li>
+            <li><strong>"… refused the connection":</strong> the proxy isn't running, or the port is wrong. Run <code>sudo journalctl -u danted -n 30 --no-pager</code> to see why.</li>
+            <li><strong>"No answer from …":</strong> a firewall is blocking port 1080, usually the provider's dashboard firewall from step 5.</li>
+          </ul>
+
+          <h2 id="safe">9. Keep it safe</h2>
+          <ul>
+            <li>Install updates now and then: <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</li>
+            <li>Never remove the username login: an open proxy is quickly found and misused by others.</li>
+            <li>Your server provider can see which sites your server connects to. Pick a provider you trust.</li>
+          </ul>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icon_512.png" alt="Netra Icon" class="brand-icon">
+            <span>Netra</span>
+          </div>
+          <p>Bring-your-own-server proxy client for Android. No browsing logs.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Setup guides</h5>
+          <ul>
+            <li><a href="guide-shadowsocks-server.html">Shadowsocks server</a></li>
+            <li><a href="guide-socks5-server.html">SOCKS5 server</a></li>
+            <li><a href="guide-home-server.html">Home server</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal & Security</h5>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="index.html#transparency">VpnService Disclosure</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="mailto:nileshborkar@live.com">Contact Developer</a></li>
+            <li><a href="index.html#download">Get Netra</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Navarambha Labs. Developed by Nilesh Borkar. All Rights Reserved.</p>
+        <p>Crafted with privacy in mind</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
